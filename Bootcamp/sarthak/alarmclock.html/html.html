@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css.css">
+</head>
+
+<body>
+    <center>
+        <div id="main">
+
+            <div id="heading">Alaram Clock</div>
+
+            <div class="clock">
+                <span id="hrs">00</span>
+                <span>:</span>
+                <span id="min">00</span>
+                <span>:</span>
+                <span id="sec">00</span>
+            </div>
+
+            <div id="alarm">Set Alaram below:</div>
+
+            <div class="alarm">
+                <input id="hr" type="number" min="00" max="24">
+                <input id="mi" type="number" min="00" max="60">
+                <input id="se" type="number" min="00" max="60">
+                <select>
+                    <option value="pm">Pm</option>
+                    <option value="am">Am</option>
+                </select>
+                <br>
+                <button id="set">Set</button>
+                <button id="Snooze">Snooze</button>
+                <button id="stop">Stop</button>
+            </div>
+
+            <div id="previous">
+                <div id="prealarm">Previous Alarm</div>
+                <div id="show">
+                    <ul>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </center>
+
+
+    <script>
+        let hrs = document.getElementById("hrs");
+        let min = document.getElementById("min");
+        let sec = document.getElementById("sec");
+        let mySound = new Audio('ringtone.mp3');
+        let ul = document.querySelector("ul")
+        let set = document.querySelector("#set")
+        let snoze=document.querySelector("#Snooze")
+        let stop = document.querySelector("#stop")
+        let list = []
+
+        function display() {
+            var dt = new Date();
+
+            hrs.innerHTML = dt.getHours();
+            min.innerHTML = dt.getMinutes();
+            sec.innerHTML = dt.getSeconds();
+
+            let hours = hr.value;
+            let mint = mi.value;
+            let secd = se.value;
+
+            list.forEach(element => {
+                
+                if (element.hrs == dt.getHours() && element.min == dt.getMinutes() && element.sec== dt.getSeconds()) {
+                mySound.play()
+            } 
+            });
+        }
+        setInterval(display, 1000);
+
+
+        set.addEventListener("click", function () {
+            let hours = hr.value;
+            let mint = mi.value;
+            let secd = se.value;
+            list.push({ hrs: hours, min: mint, sec: secd })
+            console.log(list)
+
+            ul.innerHTML = "";
+
+            list.forEach(element => {
+                const listitem = document.createElement("li")
+                listitem.textContent = `ALARM  -  ${element.hrs} : ${element.min} : ${element.sec}`
+                ul.append(listitem)
+            });
+        })
+
+
+        snoze.addEventListener("click",function(){
+            mySound.pause();
+            setTimeout(() => {
+                mySound.play();
+            }, 10000);
+        })
+
+        stop.addEventListener("click",function(){
+            mySound.pause();
+            
+        })
+
+    </script>
+
+
+</body>
+
+</html>

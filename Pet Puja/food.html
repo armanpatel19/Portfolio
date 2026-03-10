@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Store</title>
+<style>
+    @import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap");
+
+/* Base */
+:root {
+    --clr-primary: deeppink;
+    --clr-secondary: #272d36;
+}
+
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: "Josefin Sans", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: white;
+    color: var(--clr-secondary);
+    overflow-x: hidden;
+}
+
+.section {
+    width: 100%;
+    padding: 40px 0;
+}
+
+.flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    /* 1140px */
+    max-width: 120rem;
+    padding: 0 3.2rem;
+    margin: 28px auto;
+}
+
+.grid {
+    display: grid;
+    column-gap: 6.4rem;
+    row-gap: 9.6rem;
+}
+
+.grid--3-cols {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.margin-right-md {
+    margin-bottom: 4.8rem !important;
+}
+
+strong {
+    font-weight: 500;
+}
+
+/***************************/
+/* MEALS SECTION */
+/***************************/
+.section-meals {
+    height: 700px;
+}
+
+.section-meals .txt{
+    display: flex;
+    justify-content: center;
+    padding-top: 30px;
+}
+
+.meal {
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 11px;
+    overflow: hidden;
+    transition: all 0.4s;
+}
+
+.meal:hover {
+    transform: translateY(-1.2rem);
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.meal-content {
+    padding: 24px;
+}
+
+.meal-tags {
+    margin-bottom: 1.2rem;
+    display: flex;
+    gap: 0.4rem;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    background-color: #51cf66;
+    color: #333;
+    border-radius: 100px;
+    font-weight: 600;
+}
+
+.tag--vegetarian {
+    background-color: #51cf66;
+}
+
+.tag--vegan {
+    background-color: #94d82d;
+}
+
+.tag--paleo {
+    background-color: #ffd43b;
+}
+
+.meal-title {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 1.2rem;
+}
+
+.meal-attributes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.meal-attribute {
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+}
+
+.meal-icon {
+    height: 2.4rem;
+    width: 2.4rem;
+    color: #e67e22;
+}
+
+.meal-img {
+    width: 100%;
+    height: 224.15px;
+    object-fit: cover;
+}
+
+
+.container-menu {
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 56px;
+    flex-direction: column;
+}
+
+.primary {
+    font-size: 64px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.secondary {
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.tertiary {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 14px 20px;
+    background: #e51f89;
+    border-radius: 4px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px;
+    display: inline-block;
+    margin: 20px 0;
+    transition: all 0.4s ease-in-out;
+}
+
+.btn:hover{
+    transform: rotate(5deg);
+}
+
+/* End Base */
+
+/* Menu */
+nav {
+    padding: 0 33px;
+    height: 80px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    background: white;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    z-index: 22;
+}
+
+label.logo {
+    font-size: 35px;
+    line-height: 80px;
+    padding: 0 30px;
+    font-weight: 700;
+}
+
+nav ul {
+    float: right;
+    margin-right: 20px;
+}
+
+nav ul li {
+    display: inline-block;
+    line-height: 80px;
+    margin: 0 5px;
+}
+
+nav ul li a {
+    font-size: 18px;
+    padding: 7px 13px;
+    text-decoration: none;
+    color: var(--clr-secondary);
+}
+
+.menu a.active,
+.menu a:hover {
+    border-bottom: 2px solid var(--clr-primary);
+    transition: 0.3s;
+}
+
+.checkbtn {
+    font-size: 30px;
+    color: #fff;
+    float: right;
+    line-height: 80px;
+    margin-right: 40px;
+    cursor: pointer;
+    display: none;
+}
+
+#check {
+    display: none;
+}
+
+/* End Menu */
+
+/* Hero Section */
+#hero-section {
+    background: whitesmoke;
+    padding: 132px 33px;
+    display: flex;
+    justify-content: center;
+    align-items: center !important;
+}
+
+.text,
+.visual {
+    width: 50%;
+}
+
+.text {
+    margin: 0 20px;
+}
+
+.visual img {
+    display: block;
+    border-radius: 50%;
+    height: 500px;
+    width: 500px;
+}
+
+#hero-section .text {
+    margin-left: 30px;
+}
+
+#hero-section .visual img {
+    margin-left: auto;
+}
+
+/* End Hero Section */
+
+/* How It Works */
+#how-it-works {
+    margin: 0 auto;
+    text-align: center;
+    background-color: whitesmoke;
+}
+
+.box {
+    background: white;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    padding: 25px 5px;
+    margin: 0 10px;
+    border-radius: 8px;
+    font-size: 18px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.box ion-icon {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.box:hover {
+    transform: rotate(5deg);
+}
+
+
+/* End How It Works */
+
+/* About */
+#about .visual img,
+#app .visual img {
+    margin-right: auto;
+}
+
+/* End About */
+
+/* Restaurant Menu */
+
+#menu{
+    background-color: whitesmoke;
+}
+
+.category {
+    list-style: none;
+    text-align: center;
+    margin: 20px 0 40px 0;
+}
+
+.category li {
+    display: inline-block;
+    margin: 0 15px;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.category li.active {
+    color: deeppink;
+}
+
+.restaurant-menu {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 6px;
+    row-gap: 40px;
+}
+
+.menu-item {
+    width: 260px;
+    margin: 0 auto;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    padding: 20px;
+}
+
+.menu-item img {
+    width: 100%;
+}
+
+.order {
+    justify-content: space-between;
+}
+
+.btn-menu {
+    padding: 6px 10px;
+    font-size: 16px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid deeppink;
+    color: deeppink;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 300;
+    margin: 8px 0;
+}
+
+.location {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* End Restaurant Menu */
+
+/* FAQ */
+#faq .secondary {
+    text-align: center;
+}
+
+.faq {
+    width: 60%;
+    margin: 50px auto 20px auto;
+}
+
+summary {
+    padding: 1em;
+    border: 1px solid #b2b2b2;
+    margin-bottom: 1em;
+    cursor: pointer;
+    outline: none;
+    border-radius: 0.3em;
+    font-weight: 600;
+}
+
+details[open] summary~* {
+    animation: open 1s ease-in-out;
+}
+
+@keyframes open {
+    from {
+        opacity: 1;
+        margin-top: -10px;
+    }
+
+    top {
+        opacity: 1;
+        margin-top: 0;
+    }
+}
+
+/* End FAQ */
+
+/* App */
+#app {
+    text-align: center;
+    background-color: whitesmoke;
+}
+
+.app-store {
+    background: #000;
+    margin: 0 10px;
+    padding: 4px 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.app-store p {
+    margin-top: 8px;
+}
+
+.app-store span {
+    font-size: 16px;
+    line-height: 25px;
+}
+
+.app-store ion-icon {
+    font-size: 30px;
+    margin-right: 10px;
+}
+
+.download {
+    margin: 30px 0;
+}
+
+/* End App */
+
+/* Footer */
+.footer {
+    background: white;
+    color: black;
+    padding: 30px 0;
+}
+
+.footer .container {
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.footer h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: deeppink;
+}
+
+.footer ul {
+    list-style: none;
+    line-height: 30px;
+    font-size: 16px;
+}
+
+.footer ul li {
+    cursor: pointer;
+}
+
+.footer-about {
+    width: 35%;
+}
+
+.copyright {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+    border-top: 1px solid #b2b2b2;
+}
+
+/* End Footer */
+
+</style>
+</head>
+
+<body>
+    <div class="menu">
+        <nav>
+            <input type="checkbox" id="check" />
+            <label for="check" class="checkbtn">
+                <ion-icon name="grid-outline"></ion-icon>
+            </label>
+
+            <label class="logo">PET PUJA</label>
+
+            <ul>
+                <li><a href="#hero-section" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#app">Download App</a></li>
+            </ul>
+        </nav>
+    </div>
+    <!-- End Menu -->
+
+    <!-- Hero Section -->
+    <div class="section flex" id="hero-section">
+        <div class="text">
+            <h1 class="primary">
+                Welcome to My Food Store</span>
+            </h1>
+
+            <p class="tertiary">
+                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ipsa,
+                provident dolorum. Voluptatum ducimus minima quasi unde, voluptatibus
+                soluta eligendi. Enim, architecto autem.
+            </p>
+
+            <a href="#menu" class="btn">Explore Menu</a>
+        </div>
+        <div class="visual">
+            <img src="food2 (1).jpg" alt="" />
+        </div>
+    </div>
+    <!-- End Hero Section -->
+
+    <section class="section-meals">
+        <div class="txt">
+            <h1>Our Product</h1>
+        </div>
+        <div class="container grid grid--3-cols margin-right-md">
+            <div class="meal">
+                <img src="https://github.com/erenburuk/html-css-course/blob/1aacbb283eed0f760ab9f905e4ad5099cfa11204/07-Omnifood-Desktop/img/meals/meal-1.jpg?raw=true"
+                    class="meal-img" alt="Japanese Gyozas" />
+                <div class="meal-content">
+                    <div class="meal-tags">
+                        <span class="tag tag--vegetarian">Vegetarian</span>
+                    </div>
+                    <p class="meal-title">Japanese Gyozas</p>
+                    <ul class="meal-attributes">
+                        <li class="meal-attribute">
+                            <ion-icon class="meal-icon" name="flame-outline"></ion-icon><span><strong>650</strong>
+                                calories</span>
+                        </li>
+                        <li class="meal-attribute">
+                            <ion-icon class="meal-icon" name="restaurant-outline"></ion-icon><span>NutriScore &reg;
+                                <strong>74</strong></span>
+                        </li>
+                        <li class="meal-attribute">
+                            <ion-icon class="meal-icon" name="star-outline"></ion-icon><span><strong>4.9</strong> rating
+                                (537)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="meal">
+                <img src="https://github.com/erenburuk/html-css-course/blob/main/07-Omnifood-Desktop/img/meals/meal-2.jpg?raw=true"
+                    class="meal-img" alt="Avocado Salad" />
+                <div class="meal-content">
+                    <div class="meal-tags">
+                        <span class="tag tag--vegan">Vegan</span>
+                        <span class="tag tag--paleo">Paleo</span>
+                    </div>
+                    <p class="meal-title">Avocado Salad</p>
+                    <ul class="meal-attributes">
+                        <li class="meal-attribute">
+                            <ion-icon class="meal-icon" name="flame-outline"></ion-icon><span><strong>400</strong>
+                                calories</span>
+                        </li>
+                        <li class="meal-attribute">
+                            <ion-icon class="meal-icon" name="restaurant-outline"></ion-icon><span>NutriScore &reg;
+                                <strong>92</strong></span>
+                        </li>
+                        <li class="meal-attribute">
+                            <ion-icon class="meal-icon" name="star-outline"></ion-icon><span><strong>4.8</strong> rating
+                                (441)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="meal">
+                <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80"
+                    class="meal-img" alt="Japanese Gyozas" />
+                <div class="meal-content">
+                    <div class="meal-tags">
+                        <span class="tag tag--vegan">Vegan</span>
+                    </div>
+                    <p class="meal-title">Thai Red Curry</p>
+                    <ul class="meal-attributes">
+                        <li class="meal-attribute">
+                            <ion-icon class="meal-icon" name="flame-outline"></ion-icon><span><strong>450</strong>
+                                calories</span>
+                        </li>
+                        <li class="meal-attribute">
+                            <ion-icon class="meal-icon" name="restaurant-outline"></ion-icon><span>NutriScore &reg;
+                                <strong>86</strong></span>
+                        </li>
+                        <li class="meal-attribute">
+                            <ion-icon class="meal-icon" name="star-outline"></ion-icon><span><strong>4.4</strong> rating
+                                (349)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- How It Works -->
+    <div class="section" id="how-it-works">
+        <div class="txt">
+            <h1>How It's Work</h1>
+        </div>
+
+        <div class="container flex">
+            <div class="box">
+                <h3>Easy Order</h3>
+                <ion-icon name="timer-outline"></ion-icon>
+                <p>
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aperiam,
+                    non?
+                </p>
+            </div>
+
+            <div class="box active">
+                <h3>Best Quality</h3>
+                <ion-icon style="color: black;" name="trophy-outline"></ion-icon>
+                <p>
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aperiam,
+                    non?
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>Fast Delivery</h3>
+                <ion-icon name="checkmark-done-circle-outline"></ion-icon>
+                <p>
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aperiam,
+                    non?
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- End How It Works -->
+
+    <!-- About -->
+    <div class="section" id="about">
+        <div class="container flex">
+            <div class="visual">
+                <img src="food2 (1).jpg" alt="" />
+            </div>
+            <div class="text">
+                <div class="secondary">About Our Restaurant</div>
+                <h2 class="primary">200+</h2>
+
+                <h3 class="tertiary">Our Delicious Food</h3>
+
+                <p>
+                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quia
+                    itaque saepe id hic rem doloribus quas esse voluptatibus eius sequi,
+                    possimus maxime dolores tempore facilis fugit porro mollitia, est
+                    consequuntur.
+                </p>
+
+                <a href="#menu" class="btn">Explore Menu</a>
+            </div>
+        </div>
+    </div>
+    <!-- End About -->
+
+    <!-- Restaurant Menu -->
+    <div class="section" id="menu">
+        <div class="container-menu">
+            <ul class="category">
+                <li class="active">All</li>
+                <li>Biryani</li>
+                <li>Chineese</li>
+                <li>Pizza</li>
+                <li>Burger</li>
+                <li>Pasta</li>
+            </ul>
+
+            <div class="container">
+                <div class="restaurant-menu">
+                    <div class="menu-item">
+                        <img src="https://raw.githubusercontent.com/programmercloud/foodlover/main/img/menu-1.jpg"
+                            alt="" />
+
+                        <div class="title">Pet Puja | Pizza</div>
+
+                        <div class="location">Indore, India</div>
+
+                        <div class="order flex">
+                            <div class="price">$250.00</div>
+                            <a href="#" class="btn btn-menu">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="food2 (1).jpg"
+                            alt="" />
+
+                        <div class="title">Pet Puja | Burger</div>
+
+                        <div class="location">Indore, India</div>
+
+                        <div class="order flex">
+                            <div class="price">$250.00</div>
+                            <a href="#" class="btn btn-menu">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://img.freepik.com/free-photo/front-view-tasty-ham-sandwiches-with-french-fries-dark-surface_179666-34644.jpg"
+                            alt="" />
+
+                        <div class="title">Pet Puja | Sandwich </div>
+
+                        <div class="location">Indore, India</div>
+
+                        <div class="order flex">
+                            <div class="price">$250.00</div>
+                            <a href="#" class="btn btn-menu">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZKP2E2vfkh1e4lX-w6OOfwrUjfFijgXTs5A&s"
+                            alt="" />
+
+                        <div class="title">Pet Puja | Biryani</div>
+
+                        <div class="location">Indore, India</div>
+
+                        <div class="order flex">
+                            <div class="price">$250.00</div>
+                            <a href="#" class="btn btn-menu">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="data:image/jpeg;base64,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"
+                            alt="" />
+
+                        <div class="title">Pet Puja | Hakka Noddles</div>
+
+                        <div class="location">Indore, India</div>
+
+                        <div class="order flex">
+                            <div class="price">$250.00</div>
+                            <a href="#" class="btn btn-menu">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://raw.githubusercontent.com/programmercloud/foodlover/main/img/menu-4.jpg"
+                            alt="" />
+
+                        <div class="title">Pet Puja | Pasta</div>
+
+                        <div class="location">Indore, India</div>
+
+                        <div class="order flex">
+                            <div class="price">$250.00</div>
+                            <a href="#" class="btn btn-menu">Order Now</a>
+                        </div>
+                    </div>
+                    
+
+                    <div class="menu-item">
+                        <img src="https://raw.githubusercontent.com/programmercloud/foodlover/main/img/menu-5.jpg"
+                            alt="" />
+
+                        <div class="title">Pet Puja | Veg-Lolipop</div>
+
+                        <div class="location">Indore, India</div>
+
+                        <div class="order flex">
+                            <div class="price">$250.00</div>
+                            <a href="#" class="btn btn-menu">Order Now</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://raw.githubusercontent.com/programmercloud/foodlover/main/img/menu-6.jpg"
+                            alt="" />
+
+                        <div class="title">Pet Puja | Dosa</div>
+
+                        <div class="location">Indore, India</div>
+
+                        <div class="order flex">
+                            <div class="price">$250.00</div>
+                            <a href="#" class="btn btn-menu">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section" id="faq">
+        <h2 class="secondary">Frequently Asked Questions</h2>
+
+        <div class="faq">
+            <details>
+                <summary>I got wrong food what shoud I do?</summary>
+                <div class="content">
+                    <p>
+                        <b>   1).</b>Check Your Order.
+<br>
+<b>   2).</b> Contact Us Immediately.
+                        <br>
+                        <b>   3).</b>  Provide Details.
+                        <br>
+                        <b>   4).</b> Resolution Options: Replacement.
+                    </p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Do you offer any nutritional information for your menu items?</summary>
+                <div class="content">
+                    <p>
+                       
+Yes, we provide nutritional information for all our menu items. You can find detailed breakdowns of calories, fats, carbohydrates, proteins, and other nutritional values on our website and in our physical menus at the restaurant. 
+                    </p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Are there any vegetarian or vegan options available?</summary>
+                <div class="content">
+                    <p>
+                        Yes, there are numerous vegetarian and vegan options available in many places, including restaurants, grocery stores, and online. Here are some examples of where you can find vegetarian or vegan options: <br>
+                        <b>   1).</b>Vegetarian/Vegan Restaurants.
+                        <br>
+                        <b>   2).</b>Mainstream Restaurants: <br>
+                      <pre><b>   i).</b> Burger King: Offers the Impossible Whopper.
+<b>   ii).</b> Taco Bell: Many items can be customized to be vegan. 
+<b>   iii).</b> Subway: Has a variety of vegetable fillings and vegan patties.
+                    </pre>
+                    </p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Is there seating available inside the restaurant?</summary>
+                <div class="content">
+                    <p>
+                        Yes, there is seating available inside the restaurant.
+                    </p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Do you offer any discounts or promotions?</summary>
+                <div class="content">
+                    <p>
+                        Yes, we offer discounts and promotions.
+                    </p>
+                </div>
+            </details>
+        </div>
+    </div>
+    <div class="section" id="app">
+        <div class="container flex">
+            <div class="app-photo">
+                <img width="500px" src="pngegg.png" alt="" />
+            </div>
+            <div class="text">
+                <h2 class="secondary">Download The FoodLover App</h2>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae
+                    laudantium velit iure illo facilis at delectus sint, doloribus
+                    magnam officiis rerum nobis, perspiciatis maxime repellat qui
+                    consequuntur? Aspernatur, architecto voluptatum!
+                </p>
+
+                <div class="download flex">
+                    <div class="app-store">
+                        <ion-icon name="logo-google-playstore"></ion-icon>
+                        <p>
+                            GET IT ON <br />
+                            <span>Google Play</span>
+                        </p>
+                    </div>
+
+                    <div class="app-store">
+                        <ion-icon name="logo-apple"></ion-icon>
+                        <p>
+                            Donload on the <br />
+                            <span>App Store</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <div class="container flex">
+            <div class="footer-about">
+                <h2>About</h2>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime
+                    aspernatur sit deleniti enim voluptas voluptatum incidunt rerum,
+                    exercitationem voluptate nemo quo impedit ad perspiciatis tempore
+                    nulla dolore fugit, fuga eos.
+                </p>
+            </div>
+
+            <div class="footer-category">
+                <h2>Our Menu</h2>
+
+                <ul>
+                    <li>Biryani</li>
+                    <li>Chineese</li>
+                    <li>Pizza</li>
+                    <li>Burger</li>
+                    <li>Pasta</li>
+                </ul>
+            </div>
+
+            <div class="quick-links">
+                <h2>Quick Links</h2>
+
+                <ul>
+                    <li>About Us</li>
+                    <li>Contact Us</li>
+                    <li>Menu</li>
+                    <li>Order</li>
+                    <li>Services</li>
+                </ul>
+            </div>
+
+            <div class="get-in-touch">
+                <h2>Get in touch</h2>
+                <ul>
+                    <li>Account</li>
+                    <li>Support Center</li>
+                    <li>Feedback</li>
+                    <li>Suggession</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>Copyright &copy; 2024 Design By DeveloperGTM</p>
+        </div>
+    </div>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+</body>
+
+</html>

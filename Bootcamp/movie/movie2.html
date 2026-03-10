@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie dhek beta 😎</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body {
+            height: 100%;
+            width: 100%;
+            color: rgb(255, 255, 255);
+            background-image: url("movie day.jpg");
+            background-size: cover;
+        }
+
+        #video {
+            object-fit: cover;
+            width: 100%;
+            position: absolute;
+            z-index: -1;
+
+        }
+
+        video {
+            height: 1000px;
+            width: 100%;
+            object-fit: cover;
+            /* display: none; */
+        }
+
+        #day-night {
+            background-color: rgb(124, 201, 209);
+            height: 30px;
+            width: 80px;
+            text-align: center;
+            border: #ffffff;
+            position: absolute;
+            right: 100px;
+            top: 70px;
+            border-radius: 10px;
+        }
+
+        header {
+            text-align: center;
+            padding: 10px;
+            font-family: cursive;
+            font-size: 40px;
+            display: flex;
+            gap: 30px;
+            margin-left: 360px;
+        }
+
+        #front {
+            position: absolute;
+            left: -150px;
+            animation: anime 3s ease-in-out 1 forwards;
+        }
+
+        @keyframes anime {
+            0% {
+                left: 0px;
+                opacity: 1;
+            }
+
+            40% {
+                opacity: 1;
+            }
+
+            50% {
+                left: 500px;
+                width: 10px;
+                opacity: 0;
+            }
+
+            80% {
+                top: -300px;
+            }
+
+            100% {
+                left: 350px;
+                top: 10px;
+                opacity: 1;
+            }
+        }
+
+        #back {
+            position: absolute;
+            animation: anime1 3s ease-in-out 1 forwards;
+        }
+
+        @keyframes anime1 {
+            0% {
+                opacity: 0;
+                right: -550px;
+            }
+
+            50% {
+                opacity: 1;
+                right: 500px;
+            }
+
+            100% {
+                opacity: 1;
+                right: 300px;
+            }
+        }
+
+        #genreForm,
+        #search-Btn {
+            text-align: center;
+            margin: 50px auto;
+            margin-top: 150px;
+            display: block;
+            font-size: 35px;
+            font-family: cursive;
+        }
+
+        #genres {
+            height: 30px;
+            width: 200px;
+
+        }
+
+        #search-Btn {
+            margin-top: -20px;
+            font-size: 25px;
+            padding: 7px 10px;
+            border-radius: 10px;
+            border-style: none;
+            background-color: rgba(0, 0, 0, 0.39);
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        #movieInfo {
+            width: 80%;
+            margin: 32px auto;
+        }
+
+        #movieInfo:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        #moviePoster,
+        #movieText {
+            width: 50%;
+
+            float: left;
+        }
+
+
+
+        img#moviePoster {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: auto;
+
+        }
+
+        #movieText {
+            font-family: cursive;
+            background-color: rgba(0, 0, 0, 0.349);
+            height: 400px;
+            width: 550px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 2.5;
+            position: absolute;
+            left: 50px;
+            top: 300px;
+            opacity: 0;
+        }
+
+
+        #movieTitle,
+        #movieOverview {
+            padding: 32px;
+        }
+
+
+        #likeOrDislikeBtns {
+            text-align: center;
+            margin: 0px auto;
+        }
+
+        #likeBtn,
+        #dislikeBtn {
+            padding: 15px 25px;
+            font-size: 25px;
+            border-radius: 12px;
+            border-style: none;
+            cursor: pointer;
+            position: absolute;
+            top: 580px;
+            left: 720px;
+
+        }
+
+        #likeBtn {
+            background-color: #00000079;
+            color: whitesmoke;
+            font-family: cursive;
+            height: 30px;
+            width: 100px;
+            margin: 0px;
+            padding: 0%;
+        }
+
+        #dislikeBtn {
+            background-color: #c74a4a;
+            color: #910000;
+        }
+
+
+        .parallex img {
+            position: absolute;
+            top: 500px;
+            left: 0px;
+        }
+
+        .parallex video {
+            height: 500px;
+            width: 900px;
+            position: absolute;
+            left: 650px;
+            top: 300px;
+        }
+
+        #black{
+            background-color: black;
+            height: 1000px;
+            width: 100%;
+            z-index: -021
+            '';
+            position: absolute;
+            top: 750px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="black"></div>
+    <div id="video"> <video src="dust.mp4" autoplay muted loop></video>
+    </div>
+    <button id="day-night">Light 🌞</button>
+    <header>
+        <h1 id="front">
+            Movie
+        </h1>
+        <h1 id="back">Recommendation</h1>
+    </header>
+    <form id="genreForm">
+        <label>Choose a Type:</label>
+        <br>
+        <select name="genres" id="genres">
+        </select>
+    </form>
+    <button id="search-Btn">Search</button>
+    <div id="movieInfo">
+        <div id="moviePoster"></div>
+        <div id="movieText"></div>
+    </div>
+    <div id="likeOrDislikeBtns" hidden>
+        <button id="likeBtn">Next</button>
+    </div>
+
+    <section class="parallex">
+        <img src="projector.png" id="projector" height="800px">
+        <!-- <video src="Untitled1.mp4" autoplay muted loop></video> -->
+    </section>
+
+    <script>
+        const mainImage = document.getElementById('video')
+        const selectMovieGenre = document.getElementById('genres')
+        const search = document.getElementById('search-Btn')
+        const movieText = document.getElementById('movieText')
+        const moviePoster = document.getElementById('moviePoster')
+        const movieInfo = document.getElementById('movieInfo')
+        const next = document.getElementById('likeOrDislikeBtns')
+        const nextBtn = document.getElementById('likeBtn')
+        const changeBtn = document.getElementById('day-night')
+        const video = document.querySelector('video')
+        const body = document.querySelector('body')
+        let projector = document.getElementById('projector');
+        let black = document.getElementById('black')
+
+        window.addEventListener('scroll', () => {
+                    let value = window.scrollY;
+                    projector.style.left = -700 + value * 2.5 + 'px';
+                    projector.style.top = 150 + value * 0 + 'px';
+                    mainImage.style.top = value * -13 + 'px';
+                    // black.style.top=750 + value*-3.5+'px';
+                //     if(value++&&value>100){
+                //    black.style.top=750 + value*-4.5+'px';
+                // }
+                //  else if(value--){
+                        
+                //     // black.style.opacity= 0
+                //     }
+                    
+                })
+
+        let c = 0
+        changeBtn.addEventListener("click", function () {
+            if (c == 0) {
+
+                changeBtn.innerHTML = "Dark 🌚"
+                changeBtn.style.color = "black"
+                changeBtn.style.background = "grey"
+                body.style.color = "black"
+                black.style.opacity=0
+                mainImage.style.display = 'none'
+                display = 1;
+        
+                c++
+            }
+
+            else {
+
+                changeBtn.innerHTML = "Light 🌞"
+                changeBtn.style.color = "black"
+                changeBtn.style.background = "skyblue"
+                body.style.color = "white"
+                black.style.opacity=1
+                mainImage.style.display = 'block'
+                display = 0;
+                c--
+            }
+        })
+
+
+        function getGenreList() {
+            const request = new XMLHttpRequest();
+            request.open("GET", `https://api.themoviedb.org/3/genre/movie/list?api_key=bd34d0105dfc97e9d868378515a3d105`);
+            request.send();
+            request.addEventListener('load', () => {
+                const data = JSON.parse(request.responseText)
+                console.log(data)
+                data.genres.forEach((genre) => {
+                    const option = document.createElement("option");
+                    option.text = genre.name;
+                    option.value = genre.id;
+                    selectMovieGenre.add(option)
+
+                })
+            })
+
+            search.addEventListener("click", function () {
+                const request = new XMLHttpRequest();
+                request.open("GET", `https://api.themoviedb.org/3/discover/movie?api_key=bd34d0105dfc97e9d868378515a3d105&with_genres=${selectMovieGenre.value}`);
+                request.send();
+                request.addEventListener('load', () => {
+                    const data = JSON.parse(request.responseText)
+                    console.log(data)
+                    const movie = data.results;
+                    const randomIndex = Math.floor(Math.random() * movie.length)
+
+                    const randomMovie = movie[randomIndex];
+                    console.log(randomMovie)
+
+                    const movieTitle = randomMovie.original_title;
+                    console.log(movieTitle)
+
+                    const poster = randomMovie.poster_path;
+                    console.log(poster)
+
+                    const overview = randomMovie.overview;
+                    console.log(overview)
+
+                    movieText.innerHTML = `<h2>${movieTitle}</h2><p>${overview}</p>`
+                    movieText.style.opacity = 1;
+                    moviePoster.innerHTML = `<image src=https://image.tmdb.org/t/p/w500/${poster} height="250px" width="290px">`;
+                    next.removeAttribute('hidden')
+
+                })
+
+                nextBtn.addEventListener("click", function () {
+                    const request = new XMLHttpRequest();
+                    request.open("GET", `https://api.themoviedb.org/3/discover/movie?api_key=bd34d0105dfc97e9d868378515a3d105&with_genres=${selectMovieGenre.value}`);
+                    request.send();
+                    request.addEventListener('load', () => {
+                        const data = JSON.parse(request.responseText)
+                        console.log(data)
+                        const movie = data.results;
+                        const randomIndex = Math.floor(Math.random() * movie.length)
+
+                        const randomMovie = movie[randomIndex];
+                        console.log(randomMovie)
+
+                        const movieTitle = randomMovie.original_title;
+                        console.log(movieTitle)
+
+                        const poster = randomMovie.poster_path;
+                        console.log(poster)
+
+                        const overview = randomMovie.overview;
+                        console.log(overview)
+
+                        movieText.innerHTML = `<h2>${movieTitle}</h2><p>${overview}</p>`
+                        movieText.style.opacity = 1;
+                        moviePoster.innerHTML = `<image src=https://image.tmdb.org/t/p/w500/${poster} height="250px" width="290px">`;
+                        next.removeAttribute('hidden')
+                    })
+                })
+            })
+        }
+
+        getGenreList();
+
+
+    </script>
+</body>
+
+</html>

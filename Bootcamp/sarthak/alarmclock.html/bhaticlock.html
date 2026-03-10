@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>alarm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            /* color: white; */
+            color: black;
+            background-color: rgb(187, 232, 240);
+        }
+
+        .main {
+            height: 60vh;
+            width: 27vw;
+            border: 4px solid black;
+            border-radius: 5px;
+            position: absolute;
+            top: 18vh;
+            left: 36vw;
+            background: linear-gradient(rgb(135, 186, 194),rgb(24, 77, 86));
+            z-index: 1;
+        }
+        .main2{
+            height: 60vh;
+            width: 27vw;
+            border: 4px solid black;
+            border-radius: 5px;
+            position: absolute;
+            top: 18vh;
+            left: 36vw;
+            background: linear-gradient(rgb(135, 186, 194),rgb(24, 77, 86));
+            /* background: linear-gradient(rgb(206, 226, 206),rgb(75, 93, 75));    */
+            z-index: -1;
+        }
+        h {
+            font-size: 45px;
+            font-family: cursive;
+            font-weight: 500;
+            position: absolute;
+            top: -13vh;
+            left: 3.25vw;
+        }
+
+        .time {
+            font-size: 64px;
+            font-family: sans-serif;
+            font-weight: 500;
+            position: absolute;
+            top: 8vh;
+            left: 3vw;
+            /* border: 5px solid black; */
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        #hr {
+            height: 30px;
+            width: 38px;
+
+            font-size: 20px;
+            font-family: sans-serif;
+            position: absolute;
+            top: 27vh;
+            left: 8.5vw;
+        }
+
+        #mi {
+            height: 30px;
+            width: 38px;
+
+            font-size: 20px;
+            font-family: sans-serif;
+            position: absolute;
+            top: 27vh;
+            left: 11.5vw;
+        }
+
+        #se {
+            height: 30px;
+            width: 38px;
+
+            font-size: 20px;
+            font-family: sans-serif;
+            position: absolute;
+            top: 27vh;
+            left: 14.5vw;
+        }
+
+        button {
+            padding: 2px;
+            font-size: 20px;
+            /* background-color: rgb(42, 52, 42); */
+            background-color: white;
+            color: black;
+            position: absolute;
+            top: 34vh;
+            left: 9.85vw;
+            font-family: cursive;
+            border-radius: 5px;
+            border: black;
+        }
+
+        ul {
+            position: absolute;
+            top: 38vh;
+            left: 5vw;
+            font-family: sans-serif;
+        }
+
+        label {
+            font-size: 25px;
+            font-family: sans-serif;
+            font-weight: 500;
+
+        }
+
+        .l1 {
+            position: absolute;
+            top: 23vh;
+            left: 8.75vw;
+        }
+
+        .l2 {
+            position: absolute;
+            top: 23vh;
+            left: 11.65vw;
+        }
+
+        .l3 {
+            position: absolute;
+            top: 23vh;
+            left: 14.65vw;
+        }
+        .icon{
+            height: 150px;
+            width: 190px;
+            position: absolute;
+            top: 4vh;
+            left: 7vw;
+            background-image: url("https://static.vecteezy.com/system/resources/previews/038/014/605/non_2x/clipart-yellow-alarm-clock-in-flat-style-isolated-on-white-background-vector.jpg");
+            background-size: cover;
+            mix-blend-mode: multiply;
+
+
+        }
+        .head{
+            font-size: 28px;
+            font-family: cursive;
+            font-weight: 600;
+            position: absolute;
+            top: 27vh;
+            left: 8.25vw;
+        }
+        .snoze{
+            position: absolute;
+            left: 5vw;
+            top: 36vh;
+            padding: 3px;
+            font-size: 28px;
+            font-weight: 600;
+            border-radius: 5px;
+        }
+        .stop{
+            position: absolute;
+            left: 16.5vw;
+            top: 36vh;
+            padding: 3px;
+            padding-left: 9px;
+            padding-right: 9px;
+            font-size: 28px;
+            font-weight: 600;
+            border-radius: 5px;
+        }
+        button:hover{
+            cursor: pointer;
+            /* background-color: rgb(209, 172, 124); */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <h>ALARM CLOCK</h>
+        <div class="time"><span class="h"></span>:
+            <span class="m"></span>:
+            <span class="s">
+
+            </span>
+        </div>
+        <!-- <div class="time"><span class="t"></span></div> -->
+
+        <!-- <div class="alarm"><input type="time" class="input"></div> -->
+        <div class="alarm">
+            <label for="hr" class="l1">hrs</label>
+            <input id="hr" type="number" min="0" max="24">
+            <label for="mi" class="l2">min</label>
+            <input id="mi" type="number" min="0" max="60">
+            <label for="se" class="l3">sec</label>
+            <input id="se" type="number" min="0" max="60">
+        </div>
+        <div class="set"><button class="setalarm">Set alarm</button></div>
+        <ul>
+
+        </ul>
+    </div>
+    <div class="main2">
+        <div class="icon fa-shake"></div>
+        <h class="head">Wake Up!!!</h>
+        <button class="snoze">Snoze</button>
+        <button class="stop">Stop</button>
+    </div>
+
+
+
+
+
+
+    <script>
+        let h = document.querySelector(".h")
+        let m = document.querySelector(".m")
+        let s = document.querySelector(".s")
+        let main= document.querySelector(".main")
+        let main2 = document.querySelector(".main2")
+        let snoze=document.querySelector(".snoze")
+        let stop=document.querySelector(".stop")
+        let mySound = new Audio('subah_ho_gayi_mamu.mp3')
+        mySound.loop=true
+        let setalarm = document.querySelector(".setalarm");
+      let ul = document.querySelector("ul")
+        let hr = document.querySelector("#hr")
+        let mi = document.querySelector("#mi")
+        let se = document.querySelector("#se")
+        list = []
+
+
+        function display() {
+            var dt = new Date();
+
+            h.innerHTML = dt.getHours();
+            m.innerHTML = dt.getMinutes();
+            s.innerHTML = dt.getSeconds();
+
+
+            let hours = hr.value;
+            let mint = mi.value;
+            let secd = se.value;        
+
+          
+
+            list.forEach(element => {
+                           if (element.hrs == dt.getHours() && element.min == dt.getMinutes() && element.sec== dt.getSeconds()) {
+                    mySound.play()
+
+              main.style.zIndex="-1";
+              main2.style.zIndex="1"
+
+            }
+            });
+        }
+        setInterval(display, 1000);
+
+
+        
+
+        setalarm.addEventListener("click", function () {
+            // let i=input.value;
+            let hours = hr.value;
+            let mint = mi.value;
+            let secd = se.value;
+            list.push({ hrs: hours, min: mint, sec: secd })
+            console.log(list)
+
+            ul.innerHTML = "";
+
+            list.forEach(element => {
+                const listitem = document.createElement("li")
+                listitem.textContent = `ALARM  -  ${element.hrs} : ${element.min} : ${element.sec}`
+                ul.append(listitem) 
+            });
+        })
+
+        snoze.addEventListener("click",function(){
+            mySound.pause();
+            main.style.zIndex="1"
+            main2.style.zIndex="-1"
+            setTimeout(() => {
+                mySound.play();
+                 main.style.zIndex="-1"
+            main2.style.zIndex="1"
+            }, 10000);
+        })
+        stop.addEventListener("click",function(){
+            mySound.pause();
+            main.style.zIndex="1"
+            main2.style.zIndex="-1"
+        })
+
+
+        const a=1;
+        const b=2;
+        function sum(){
+            const c=a+b;
+            return c
+        }
+
+       const d= sum()
+       console.log(d)
+    </script>
+</body>
+
+</html>

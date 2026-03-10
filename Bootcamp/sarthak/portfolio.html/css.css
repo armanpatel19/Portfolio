@@ -1,0 +1,602 @@
+* {
+    margin: 0px;
+    scroll-behavior: smooth;
+    padding: 0px;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+#first {
+    height: 980px;
+    width: 100%;
+    background-image: url("banner-bg.png");
+    background-size: cover;
+}
+
+nav {
+    display: flex;
+    height: 100px;
+    width: 100%;
+    justify-content: space-around;
+    align-items: center;
+
+}
+
+a {
+    text-decoration: none;
+    z-index: 1;
+    font-size: 30px;
+    color: #AAA6c3;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+#logo {
+    margin-right: 500px;
+    font-family: sans-serif;
+    font-size: 60px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: rgb(255, 255, 255);
+    z-index: 1;
+    background-attachment: fixed;
+}
+
+b {
+    color: rgb(147, 43, 226);
+    font-size: 75px;
+    font-family: cursive;
+
+}
+
+#function {
+    z-index: 1;
+    display: flex;
+    gap: 50px;
+    font-size: 30px;
+    align-items: baseline;
+
+}
+
+a:hover {
+    color: white;
+}
+
+#hero {
+    z-index: 1;
+    height: 700px;
+    width: 100%;
+    /* animation: updown 3s ease-in-out infinite; */
+}
+
+@keyframes updown {
+    0% {
+        margin-top: 50px;
+    }
+
+    50% {
+        margin-top: 0px;
+    }
+
+    100% {
+        margin-top: 50px;
+    }
+}
+
+#fir-vid {
+    opacity: 1;
+    object-fit: cover;
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    transform: rotateY('20deg');
+
+}
+
+#mainimage {
+    position: absolute;
+    right: 120px;
+    top: 150px;
+    height: 600px;
+    width: 800px;
+    background-size: cover;
+    background-image: url("https://sangwan.vercel.app/_next/static/media/user.ed149742.svg");
+    animation: updown 3s ease-in-out infinite;
+}
+
+.round {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    background-color: #915efff0;
+    position: absolute;
+    left: 184px;
+    top: 190px;
+    animation: updown 3s ease-in-out infinite;
+}
+
+.stick {
+    width: 7px;
+    height: 430px;
+    background: linear-gradient(#915effe7, rgb(15, 15, 15));
+    position: absolute;
+    left: 200px;
+    top: 200px;
+    animation: updown 3s ease-in-out infinite;
+}
+
+.words {
+    font-size: 150px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    color: White;
+    position: absolute;
+    left: 300px;
+    top: 200px;
+    animation: updown 3s ease-in-out infinite;
+}
+
+#name {
+    background-image: linear-gradient(purple, cyan);
+    color: transparent;
+    -webkit-background-clip: text;
+}
+
+marquee {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 250px;
+    position: absolute;
+    top: 540px;
+    overflow: hidden;
+    color: #AAA6c3;
+    animation: end 1 ease-in-out infinite;
+}
+
+#box {
+    height: 80px;
+    width: 40px;
+    border: solid 6px #aaa6c3;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: absolute;
+    top: 835px;
+    left: 50%;
+}
+
+#ball {
+    height: 15px;
+    width: 15px;
+    border-radius: 50%;
+    background-color: #AAA6c3;
+    animation: ball 2s ease-in-out infinite;
+}
+
+@keyframes ball {
+    0% {
+        margin-top: -50px;
+        height: 18px;
+    }
+
+    25% {
+        margin-top: 0px;
+    }
+
+    50% {
+        margin-top: 50px;
+    }
+
+    75% {
+        margin-top: 0px;
+    }
+
+    100% {
+        height: 18px;
+        margin-top: -50px;
+    }
+}
+
+#second {
+    background-color: rgb(0, 0, 27);
+    height: 1300px;
+    width: 100%;
+    background-image: url("color_sharp.webp");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+h2 {
+    color: #AAA6c3;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 300;
+}
+
+#intro {
+    position: absolute;
+    top: 1200px;
+    left: 250px;
+}
+
+h1 {
+    color: white;
+    font-size: 100px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 900;
+}
+
+p {
+    color: #AAA6c3;
+    font-size: 30px;
+    line-height: 45px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 500;
+}
+
+.image {
+    height: 500px;
+    width: 600px;
+    position: absolute;
+    top: 1300px;
+    left: 1150px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url("https://sangwan.vercel.app/_next/static/media/header.790046be.svg");
+    animation: updown 3s ease-in-out infinite;
+}
+
+#cards {
+    padding-top: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.card {
+    position: relative;
+    width: 320px;
+    height: 400px;
+    background: #15103000;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(var(--clr), transparent, transparent);
+    width: 700px;
+    height: 700px;
+    opacity: 0;
+    transition: 0.5s, top 0s, left 0s;
+}
+
+.card:hover::before {
+    opacity: 1;
+
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 18px;
+    /* background: rgba(45, 45, 45, 0.75); */
+    background: #151030;
+}
+
+
+#third {
+    background-color: rgb(0, 0, 27);
+    height: 1200px;
+    width: 100%;
+    background-image: url("color_sharp.webp");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+#head {
+    position: absolute;
+    top: 2300px;
+    left: 250px;
+}
+
+#tech {
+    color: #AAA6c3;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 300;
+}
+
+#skill {
+    color: white;
+    font-size: 100px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 900;
+}
+
+#video {
+    height: 1000px;
+    width: 1225px;
+    opacity: 0.3;
+    margin-left: 400px;
+    margin-top: 125px;
+
+}
+
+#symbol {
+    position: absolute;
+    top: 2650px;
+    left: 480px;
+}
+
+#row1 {
+    display: flex;
+    gap: 75px;
+}
+
+
+#row1 img:hover {
+    transition: 0.5s;
+    animation: move 1s ease-in-out 1;
+}
+
+@keyframes move {
+    0% {
+        rotate: 0deg;
+        transform: scale(1);
+        margin-left: 0px;
+    }
+
+    50% {
+        rotate: 360deg;
+        transform: scale(3);
+        margin-left: 50px;
+    }
+
+    100% {
+        rotate: 0deg;
+        transform: scale(1);
+        margin-left: 0px;
+    }
+
+}
+
+#row2 {
+    margin-top: 100px;
+    margin-left: 200px;
+    display: flex;
+    gap: 70px;
+}
+
+#row2 img:hover {
+    transition: 0.5s;
+    animation: move 1s ease-in-out 1;
+}
+
+#row3 {
+    margin-top: 100px;
+    margin-left: 385px;
+    display: flex;
+    gap: 60px;
+}
+
+#row3 img:hover {
+    transition: 0.5s;
+    animation: move 1s ease-in-out 1;
+}
+
+img {
+    height: 100px;
+    width: 112px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+#fourth {
+    background-color: rgb(0, 0, 27);
+    height: 5200px;
+    width: 100%;
+    background-image: url("color_sharp.webp");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+#head2 {
+    position: absolute;
+    top: 3400px;
+    left: 250px;
+}
+
+#work {
+    word-spacing: 5px;
+    color: #AAA6c3;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 300;
+}
+
+#project1 {
+    color: white;
+    font-size: 100px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 900;
+}
+
+.naam {
+    color: white;
+    font-size: 50px;
+    padding-left: 30px;
+    padding-top: 30px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 900;
+}
+
+.boxvideo {
+    height: 620px;
+    width: 1200px;
+    padding-left: 30px;
+}
+
+.dec {
+    font-size: 30px;
+    color: white;
+    padding-top: 30px;
+    padding-left: 30px;
+    line-height: 50px;
+}
+
+.btn {
+    height: 90px;
+    width: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid rgb(255, 255, 255);
+    border-radius: 50%;
+}
+
+.button {
+    float: right;
+    padding-right: 30px;
+    padding-top: 180px;
+}
+
+.show2 {
+    height: 900px;
+    width: 1400px;
+    position: absolute;
+    top: 4800px;
+    left: 325px;
+    border-radius: 30px;
+    background-color: #100d28e0;
+}
+
+.show3 {
+    height: 900px;
+    width: 1400px;
+    position: absolute;
+    top: 5750px;
+    left: 325px;
+    border-radius: 30px;
+    background-color: #100d28e0;
+}
+
+.show4 {
+    height: 900px;
+    width: 1400px;
+    position: absolute;
+    top: 6700px;
+    left: 325px;
+    border-radius: 30px;
+    background-color: #100d28e0;
+}
+
+.show5 {
+    height: 900px;
+    width: 1400px;
+    position: absolute;
+    top: 7650px;
+    left: 325px;
+    border-radius: 30px;
+    background-color: #100d28e0;
+}
+
+#i1 {
+    position: absolute;
+    top: 1720px;
+    left: 643px;
+}
+
+#i2 {
+    position: absolute;
+    top: 1720px;
+    left: 1010px;
+}
+
+#i3 {
+    position: absolute;
+    top: 1720px;
+    left: 1383px;
+}
+
+.text-card {
+    width: 0px;
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+}
+
+.show1 {
+    height: 400px;
+    width: 1500px;
+    position: absolute;
+    top: 3850px;
+    left: 270px;
+    border-radius: 30px;
+    background-color: #100d28ee;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.slider {
+    height: 400px;
+    width: 50vw;
+    padding-left: 20px;
+    padding-right: 20px;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    overflow-x: scroll;
+}
+
+.slider::-webkit-scrollbar {
+    display: none;
+}
+
+.slider img {
+    height: 25vh;
+    width: 15vw;
+    border-radius: 20px;
+    background-size: cover;
+    transition: transform 1s;
+}
+
+.si {
+    transition: 0.6s;
+    opacity: 0.5;
+}
+
+.si:hover {
+    transform: scale(1.1);
+    opacity: 1;
+    /* transform: translateZ(20px); */
+}
+
+.btn {
+    height: 100px;
+    width: 100px;
+    color: rgb(255, 255, 255);
+    font-size: 50px;
+    border: 5px gray solid;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+

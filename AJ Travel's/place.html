@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place's</title>
+    <style>
+        body{
+            width: 100%;
+            height: 1000px;
+            background-image: url("a.jpg");
+            background-size: cover;
+        }
+        .arrivals{
+            width:100%;
+            height:1000px;
+            margin-bottom: 35px;
+        }
+
+        .arrivals h1{
+            text-align: center;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-weight: 700;
+            font-size: 60px;
+
+        }
+         .arrival_box{
+            width:95%;
+            margin:0 auto;
+            display:grid;
+            grid-template-columns: 350px 350px 350px 350px 350px;
+            grid-gap:30px ;
+        
+        }
+         .arrival_card{
+            width:250px;
+            height:320px;
+            text-align: center;
+            padding:15px;
+            background-color: rgba(255, 255, 255, 0.384);
+            border:2px solid #919191;
+            margin:auto 20px;
+        }
+        .arrival_card:hover{
+            box-shadow:  0px 0px 5px rgb(0, 170, 255);
+        }
+        .arrival-image{
+            width:150px;
+            height:220px;
+            margin:0 auto;
+            cursor:pointer;
+            box-shadow: 0 0 8px black;
+            overflow: hidden;
+        }
+
+         img{
+            width:100%;
+            height:100%;
+            transition: 0.3s;
+
+        }
+        img:hover{
+            transform: scale(1.1);
+        }
+         .arrivals_tag p{
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 25px;
+            margin:8px 0 px;
+        }
+
+        
+
+    </style>
+</head>
+<body>
+    <div class="arrivals">
+        <h1>Place's</h1>
+        <div class="arrival_box">
+            <div class="arrival_card">
+                <div class="arrival-image">
+                    <img src="paris.jpg">
+                </div>
+                <div class="arrivals_tag">
+                    <p>Paris</p>
+                </div>
+            </div>
+            <div class="arrival_card">
+                <div class="arrival-image">
+                    <img src="london.jpg">
+                </div>
+                <div class="arrivals_tag">
+                    <p>London</p>
+                </div>
+            </div>
+            <div class="arrival_card">
+                <div class="arrival-image">
+                    <img src="newze.jpg">
+                </div>
+                <div class="arrivals_tag">
+                    <p>Newzeland</p>
+                </div>
+            </div>
+            <div class="arrival_card">
+                <div class="arrival-image">
+                    <img src="dubai.jpg">
+                </div>
+                <div class="arrivals_tag">
+                    <p>Dubai</p>
+                </div>
+            </div>
+            <div class="arrival_card">
+                <div class="arrival-image">
+                    <img src="america.jpg">
+                </div>
+                <div class="arrivals_tag">
+                    <p>America</p>
+                </div>
+            </div>
+     <div class="arrival_card">
+                <div class="arrival-image">
+                    <img src="muscut.jpg">
+                </div>
+                <div class="arrivals_tag">
+                    <p>Muscut</p>
+                </div>
+            </div>
+            <div class="arrival_card">
+                <div class="arrival-image">
+                    <img src="sewi.jpg">
+                </div>
+                <div class="arrivals_tag">
+                    <p>switzerland</p>
+                    
+                </div>
+            </div>
+            <div class="arrival_card">
+                <div class="arrival-image">
+                    <img src="tokoyo.jpg">
+                </div>
+                <div class="arrivals_tag">
+                    <p>Japan</p>
+                </div>
+            </div>
+            <div class="arrival_card">
+                <div class="arrival-image">
+                    <img src="africa.jpg">
+                </div>
+                <div class="arrivals_tag">
+                    <p>Africa</p>
+                </div>
+            </div>
+            <div class="arrival_card">
+                <div class="arrival-image">
+                    <img src="russia.jpg">
+                </div>
+                <div class="arrivals_tag">
+                    <p>Russia</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

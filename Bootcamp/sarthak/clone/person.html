@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    h1 {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin-left: 100px;
+        margin-top: 50px;
+        font-size: 25px;
+    }
+
+    #main {
+        display: grid;
+        grid-template-columns: auto auto auto auto;
+        justify-content: space-around;
+        margin-left: 75px;
+        margin-right: 75px;
+        row-gap: 50px;
+        margin-top: 10px;
+    }
+
+    .divi {
+        height: 300px;
+        width: 250px;
+    }
+
+    .image {
+        height: 200px;
+        width: 200px;
+        border-radius: 10px;
+    }
+
+    #page {
+        height: 60px;
+        width: 250px;
+        background-color: rgb(255, 255, 255);
+        margin-top: 100px;
+        display: flex;
+        gap: 20px;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    button {
+        height: 30px;
+        width: 100px;
+        color: rgb(0, 0, 0);
+        border: solid rgb(0, 0, 0) 1px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        border-radius: 5px;
+        animation-timing-function: ease-in-out;
+    }
+
+    #value {
+        height: 30px;
+        width: 50px;
+        color: rgb(0, 0, 0);
+        border: solid rgb(0, 0, 0) 1px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        border-radius: 5px;
+    }
+
+    #value:hover {
+        background-color: rgb(0, 0, 0);
+        color: white;
+    }
+
+    button:hover {
+        background-color: rgb(0, 0, 0);
+        color: white;
+    }
+</style>
+
+<body>
+    <h1>Popular People</h1>
+    <br>
+    <div id="main">
+    </div>
+    <center>
+        <div id="page">
+            <button id="priveous">Privous</button>
+            <span id="pvalue"></span>
+            <span id="value">1</span>
+            <button id="nxt">next</button>
+        </div>
+    </center>
+    <script>
+        let main = document.querySelector('#main')
+        let priveous = document.querySelector('#priveous')
+        let value = document.querySelector('#value')
+        let nxt = document.querySelector('#nxt')
+
+
+        let n = 1;
+        let totalpage = 180328;
+
+
+        async function data(n) {
+            const request = await fetch(`https://api.themoviedb.org/3/person/popular?api_key=ba134a9d9f701c28159bbceebd9c9a9b&page=${n}`)
+            const data = await request.json()
+            console.log(data)
+            data.results.forEach((data) => {
+
+                let divi = document.createElement('div')
+                divi.classList.add("divi")
+
+
+                let image = document.createElement('img')
+                image.classList.add("image")
+                image.src = `https://image.tmdb.org/t/p/w500/${data.profile_path}`
+
+                let name = document.createElement('h3')
+                name.textContent = `${data.name}`
+
+                let title = document.createElement('h4')
+                title.textContent = `${data.known_for[0].title}`
+
+                divi.appendChild(image);
+                divi.appendChild(name);
+                divi.appendChild(title);
+                main.appendChild(divi)
+            })
+
+        }
+
+        data(n)
+
+
+        priveous.addEventListener('click', () => {
+            if (n > 1) {
+                n--;
+                main.innerHTML = ''
+                value.textContent = n
+                data(n);
+            }
+        });
+
+
+        nxt.addEventListener('click', () => {
+            if (n < totalpage) {
+                n++;
+                main.innerHTML = ''
+                value.textContent = n
+                data(n)
+            }
+        }); 
+    </script>
+</body>
+
+</html>

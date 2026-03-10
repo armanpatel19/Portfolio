@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0%;
+            padding: 0%;
+        }
+        html,body{
+            height: 100%;
+            width: 100%;
+            font-family: sans-serif;
+            /* background-color: rgba(48, 46, 46, 0.55); */
+            color: white;
+        }
+        /* .movie-cards{
+            display: flex;
+        } */
+
+        /* .main{
+            display: flex;
+        } */
+
+        .main img{
+            height:85vh ;
+            width: 80vh;
+            margin: 8vh;
+        }
+         .main h1{
+            top: 10vh;
+            position: absolute;
+            margin-left: 103vh;
+            font-size: 7vh;
+            font-family: sans-serif;
+            color:#f5c518;
+         }
+         .main h6{
+        position: absolute;
+       top: 24vh;
+        margin-left: 105vh;
+        font-size: 3vh;
+       }
+
+       .main h5{
+        position: absolute;
+         top: 24vh;
+        margin-left: 155vh;
+        font-size: 3vh;
+       }
+       .main h3{
+        position: absolute;
+         top: 34vh;
+        margin-left: 107vh;
+        font-size: 3vh;
+       }
+       .main h4{
+        position: absolute;
+         top: 44vh;
+        margin-left: 100vh;
+        font-size: 5.5vh;
+        color:#f5c518;
+       }
+
+       .main p{
+        position: absolute;
+         top: 53vh;
+        margin-left: 100vh;
+        font-size: 3.3vh;
+       }
+       .main button{
+    position: absolute;
+         top: 84vh;
+        margin-left: 5vh;
+        font-size: 3.5vh;
+        padding: 1vh;
+        font-weight: 600;
+        border-radius: 10px;
+        background-color:#f5c518; ;
+
+
+
+}
+.review-section{
+    /* background-color: rgb(186, 204, 219); */
+}
+.rwcard{
+  
+    background-color: rgb(237, 240, 243);
+    /* height: 40vh; */
+    width: 90%;
+    margin-top: 4vh;
+    margin-left: 16vh;
+    border-radius: 20px;
+    /* border: 1px solid black; */
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(1, 0, 0, 0.19);
+}
+.rwcard button{
+    margin-left: 5vh;
+    margin-top: 3vh;
+    padding-top: 2vh;
+    font-size: 6vh;
+    color: rgb(9, 9, 9);
+    width: 184vh;
+    padding: 20px;
+    border-radius: 15px;
+}
+.rwcard h5{
+    margin-left: 15vh;
+    margin-top: 3vh;
+    font-size: 3vh;
+    color: black;
+    /* color: rgb(255, 250, 250); */
+}
+.rwcard p{
+    margin-left: 10vh;
+    margin-top: 3vh;
+    font-size: 2.8vh;
+    color: black;
+    padding: 20px;
+
+    /* color: rgb(255, 250, 250); */
+    
+
+}
+
+.internal{
+    background-color: #d6e34d;
+    display: none;
+    /* z-index: 0; */
+}
+
+/* .Reviews-section a{
+    text-decoration: none;
+    color: black;
+    font-size: 4vh;
+    font-weight: 700;
+    margin-top: 65vh;
+    /* position: absolute; 
+    margin-left: 17vh;
+} */
+
+.card-container1 {
+    display: flex;
+    font-size: 2rem;
+    transition: opacity 1s;
+    justify-content: space-evenly;
+    color: #fff;
+    overflow-x: scroll;
+   }
+
+    .card-container1::-webkit-scrollbar{
+      display: none;
+    }
+
+    .user-card {
+     width: 300px;
+    padding: 10px;
+    background: linear-gradient(#d6e34d, #745f04);
+    margin-top: 40px;
+    border-radius: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease;
+    margin: 20px;
+    color: #fff;
+    height: 77vh;
+  }
+
+  .user-card img {
+    width: 195px;
+    height: 200px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    background-image: cover;
+    background-size: cover;
+
+  }
+
+  .user-card h3 {
+    font-size: 20px;
+    margin: 0;
+    margin-bottom: 10px;
+    color: white;
+  }
+
+  .user-card p {
+    font-size: 16px;
+    margin: 0;
+    margin-bottom: 10px;
+    color: white;
+  }
+
+  .user-card .id {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: white;
+    /* position: sticky; */
+  }
+#pg{
+    background-color: white;
+    height: 200%;
+    width: 100%;
+   
+}
+.pg1{
+    background-color: rgb(119, 106, 106);
+}
+
+
+
+.recomandation-container{
+ display: flex;
+overflow-x: scroll;
+transition: opacity 1s;
+
+}
+
+.recomandation-container::-webkit-scrollbar{
+    display: none;
+ }
+
+.recomcard{
+width: 260px;
+padding: 10px;
+background: linear-gradient(#e9e0b8,#d6e34d, #e9e0b8);
+border-radius: 10px;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+align-items: center;
+text-align: center;
+transition: transform 0.3s ease;
+margin: 15px;
+color: #fff;
+margin-top: 5vh;
+/* margin-left: -20vh; */
+
+
+    }
+ 
+ 
+ .recomcard h3{
+        color: black;
+     }  
+     .recomcard h5{
+        color: black;
+     } 
+     .recomcard img{
+      height: 35vh;
+      width: 40vh;
+
+     }
+     #readAll a{
+      color: black;
+      text-decoration: none;
+      font-size: 5vh;
+      font-weight: 500;
+      margin-left: 15vh;
+      top: 0vh;
+      position: relative;
+    
+     }
+        
+    </style>
+</head>
+<body>
+    <div class="pg1">
+    <div class="movie-cards">
+        
+    </div>
+    <div class="movie-cards-2">
+    </div>
+
+    <div class="movie-cards-4">
+    </div>
+
+    <div class="movie-cards-3">
+    </div>
+</div>
+
+    <div id="pg">
+
+    <h1 style="margin-left: 10vh; padding: 3px; position:relative ;color: black;" >Series Cast</h1>
+    <div id="card-container5" class="card-container1">
+    </div>
+      
+<div class="Reviews-section">
+<h1 style=" margin-left: 10vh; margin-top: 3vh; font-size: 5.5vh;color: black; ">Review</h1>
+</div>
+</div>
+
+  <div  id="readAll"><a href="addreview.html" 
+ style=" text-decoration: none;">Read All Reviews</a></div> 
+
+<h2 style="color: black; margin-top: 14vh; margin-left: 10vh; font-size: 5vh;">Recommdation</h2>
+  <div class="recomandation-container">
+    <!-- <h2 style="color: black; margin-top: 14vh; margin-left: 10vh;">Recommdation</h2> -->
+
+  </div>
+
+    
+    <script src="moviedetails.js" type="module"></script>
+</body>
+</html>

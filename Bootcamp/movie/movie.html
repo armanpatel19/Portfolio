@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Movie Recommendation</title>
+    
+  </head>
+  <style>
+    body {
+    background-color: #eb6882;
+    background-image: url(" https://media.istockphoto.com/id/1206583055/photo/director-chair-movie-clapper-and-megaphone-with-empty-frame-on-brick-wall.jpg?s=612x612&w=0&k=20&c=g5BWwPdG0tSS2p0l_mOHfrMMs6ItDQh7vm3tE0B3sWU=");
+    color: #0a0408;
+  height: 800px;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+#appTitle {
+    text-align: center;
+    margin: 0px auto;
+    display: block;
+    font-family: 'Staatliches', sans-serif;
+    font-size: 80px;
+    margin-top: 30px;
+}
+
+#genreForm, #playBtn {
+    text-align: center;
+    margin: 0px auto;
+    display: block;
+    font-family: 'Fredoka One', sans-serif;
+}
+
+#movieInfo {
+    width:  80%;
+    margin:  32px auto;
+}
+
+#movieInfo:after {
+    content:  "";
+    display:  table;
+    clear:  both;
+}
+
+#moviePoster, #movieText {
+    width:  50%;
+    float:  left;
+    /* rotate: 30deg; */
+}
+
+
+
+img#moviePoster {
+    width:  100%;
+    height:  auto;
+    display:  block;
+    margin:  auto;
+}
+
+img{
+    border-radius: 50%;
+}
+
+
+#movieText {
+    font-family: 'Questrial';
+    color: #FEFBEA;
+    line-height: 1.25;
+}
+
+#movieTitle, #movieOverview {
+    padding:  32px;
+}
+
+#playBtn {
+    margin-top: 20px;
+    font-size: 25px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border-style: none;
+    /* background-color: #B97828; */
+    background-color: black;
+    /* color: #fdc238; */
+    color: #eb6882;
+    cursor:  pointer;
+}
+
+label {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 5px;
+    margin-top: 30px;
+}
+
+select {
+    width: 200px;
+    height: auto;
+}
+
+#likeOrDislikeBtns {
+    text-align: center;
+    margin: 0px auto;  
+}
+
+#likeBtn, #dislikeBtn {
+    padding: 15px 25px;
+    font-size: 25px;
+    border-radius: 12px;
+    border-style: none;
+    cursor:  pointer;
+}
+
+#likeBtn {
+    background-color: #249e57;
+    color: darkgreen;
+}
+
+#dislikeBtn {
+    background-color: #c74a4a;
+    color: #910000;
+}
+#genres{
+    height: 30px;
+    width: 200px;
+    margin-top: 10px;
+}
+  </style>
+  <body>
+    <header>
+      <h1 id="appTitle">Movie Recommendation</h1>
+    </header>
+    <form id="genreForm">
+      <label>Choose a genre:</label>
+      <select name="genres" id="genres">
+      </select>
+    </form>
+    <button id="playBtn">Search</button>
+    <div id="movieInfo">
+      <div id="moviePoster" ></div>
+      <div id="movieText"></div>
+    </div>
+    <div id="likeOrDislikeBtns" hidden>
+      <button id="likeBtn">Next</button>
+    </div>
+ 
+ <script>
+    const selectMovieGenre = document.getElementById('genres')
+    const search = document.getElementById('playBtn')
+    const movieText = document.getElementById('movieText')
+    const moviePoster = document.getElementById('moviePoster')
+    const movieInfo = document.getElementById('movieInfo')
+    const next = document.getElementById('likeOrDislikeBtns')
+    const nextBtn = document.getElementById('likeBtn')
+
+    function getGenreList(){
+        const request = new XMLHttpRequest();
+        request.open("GET",`https://api.themoviedb.org/3/genre/movie/list?api_key=bd34d0105dfc97e9d868378515a3d105`);
+        request.send();
+        request.addEventListener('load',()=>{
+            const data = JSON.parse(request.responseText)
+            console.log(data)
+            data.genres.forEach((genre)=>{
+                const option = document.createElement("option");
+                option.text = genre.name;
+                option.value = genre.id;
+                selectMovieGenre.add(option)
+                // console.log(option);
+            })
+        })
+
+        search.addEventListener("click",function(){
+            const request = new XMLHttpRequest();
+        request.open("GET",`https://api.themoviedb.org/3/discover/movie?api_key=bd34d0105dfc97e9d868378515a3d105&with_genres=${selectMovieGenre.value}`);
+        request.send();
+        request.addEventListener('load',()=>{
+            const data = JSON.parse(request.responseText)
+            console.log(data)
+            const movie=data.results;
+            const randomIndex=Math.floor(Math.random()*movie.length)
+
+            const randomMovie=movie[randomIndex];
+            console.log(randomMovie)
+
+            const movieTitle=randomMovie.original_title;
+            console.log(movieTitle)
+
+            const poster = randomMovie.poster_path;
+            console.log(poster)
+
+            const overview = randomMovie.overview;
+            console.log(overview)
+          
+            movieText.innerHTML=`<h2>${movieTitle}</h2><p>${overview}</p>`
+            moviePoster.innerHTML=`<image src=https://image.tmdb.org/t/p/w500/${poster} height="350px" width="350px">`;
+                next.removeAttribute('hidden')
+        })
+
+        nextBtn.addEventListener("click",function(){
+            const request = new XMLHttpRequest();
+        request.open("GET",`https://api.themoviedb.org/3/discover/movie?api_key=bd34d0105dfc97e9d868378515a3d105&with_genres=${selectMovieGenre.value}`);
+        request.send();
+        request.addEventListener('load',()=>{
+            const data = JSON.parse(request.responseText)
+            console.log(data)
+            const movie=data.results;
+            const randomIndex=Math.floor(Math.random()*movie.length)
+
+            const randomMovie=movie[randomIndex];
+            console.log(randomMovie)
+
+            const movieTitle=randomMovie.original_title;
+            console.log(movieTitle)
+
+            const poster = randomMovie.poster_path;
+            console.log(poster)
+
+            const overview = randomMovie.overview;
+            console.log(overview)
+          
+            movieText.innerHTML=`<h2>${movieTitle}</h2><p>${overview}</p>`
+            moviePoster.innerHTML=`<image src=https://image.tmdb.org/t/p/w500/${poster} height="350px" width="350px">`;
+                   next.removeAttribute('hidden')
+        })
+        })
+     })
+    }
+
+    getGenreList();
+
+    
+ </script>
+ </body>
+</html>

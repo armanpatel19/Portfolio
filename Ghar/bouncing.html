@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body {
+            background-color: rgb(0, 0, 0);
+
+        }
+
+        ul {
+            display: flex;
+            gap: 50px;
+            position: absolute;
+            top: 50%;
+            left: 25%;
+        }
+
+        li {
+            height: 100px;
+            width: 100px;
+            list-style: none;
+            border-radius: 50%;
+            background-color: gold;
+            text-align: center;
+            align-content: center;
+            animation: ball 1s linear infinite;
+        }
+
+        @keyframes ball {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                height: 100px;
+                transform: translateY(150px);
+            }
+
+            55% {
+                height: 70px;
+            }
+
+            70% {
+                height: 100px;
+            }
+
+            100% {
+
+                transform: translateY(0px);
+            }
+
+        }
+
+        ul li:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+
+        ul li:nth-child(3) {
+            animation-delay: 1.6s;
+        }
+
+        ul li:nth-child(4) {
+            animation-delay: 2.4s;
+        }
+
+        ul li:nth-child(5) {
+            animation-delay: 3.2s;
+        }
+
+        ul li:nth-child(6) {
+            animation-delay: 4s;
+        }
+
+        .shadow li {
+            background-color: rgb(167, 167, 167);
+            height: 10px;
+            width: 65px;
+            border-radius: 50%;
+            position: absolute;
+            top: 605px;
+            left: 26.1%;
+            z-index: 1;
+            animation: shrink 1s linear infinite;
+        }
+
+        .shadow li:nth-child(2) {
+            position: absolute;
+            top: 605px;
+            left: 550px;
+        }
+        .shadow li:nth-child(3) {
+            position: absolute;
+            top: 605px;
+            left: 700px;
+        }
+        .shadow li:nth-child(4) {
+            position: absolute;
+            top: 605px;
+            left: 850px;
+        }
+        .shadow li:nth-child(5) {
+            position: absolute;
+            top: 605px;
+            left: 1000px;
+        }
+        .shadow li:nth-child(6) {
+            position: absolute;
+            top: 605px;
+            left: 1150px;
+        }
+
+        @keyframes shrink {
+            0% {
+                transform: scaleX(0.9s);
+            }
+
+            50% {
+                transform: scaleX(0.4);
+            }
+
+            100% {
+                transform: scaleX(0.9);
+            }
+
+        }
+
+        .shadow li:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+
+        .shadow li:nth-child(3) {
+            animation-delay: 1.6s;
+        }
+
+        .shadow li:nth-child(4) {
+            animation-delay: 2.4s;
+        }
+
+        .shadow li:nth-child(5) {
+            animation-delay: 3.2s;
+        }
+
+        .shadow li:nth-child(6) {
+            animation-delay: 4s;
+        }
+    </style>
+</head>
+
+<body>
+    <ul>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+    <div class="shadow">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0%;
+            padding: 0%;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            font-family: sans-serif;
+            background-color: rgba(27, 26, 26, 0.55);
+            color: white;
+        }
+
+        /* .movie-cards{
+            display: flex;
+        } */
+
+        /* .main{
+            display: flex;
+        } */
+
+        .main img {
+            height: 85vh;
+            width: 80vh;
+            margin: 8vh;
+        }
+
+        .main h1 {
+            top: 10vh;
+            position: absolute;
+            margin-left: 103vh;
+            font-size: 7vh;
+            font-family: sans-serif;
+            color: #f5c518;
+        }
+
+        h6 {
+            position: absolute;
+            top: 24vh;
+            margin-left: 105vh;
+            font-size: 3vh;
+        }
+
+        h5 {
+            position: absolute;
+            top: 24vh;
+            margin-left: 155vh;
+            font-size: 3vh;
+        }
+
+        h3 {
+            position: absolute;
+            top: 34vh;
+            margin-left: 107vh;
+            font-size: 3vh;
+        }
+
+        h4 {
+            position: absolute;
+            top: 44vh;
+            margin-left: 100vh;
+            font-size: 5.5vh;
+            color: #f5c518;
+        }
+
+        p {
+            position: absolute;
+            top: 53vh;
+            margin-left: 100vh;
+            font-size: 3.3vh;
+        }
+
+        button {
+            position: absolute;
+            top: 84vh;
+            margin-left: 5vh;
+            font-size: 3.5vh;
+            padding: 1vh;
+            font-weight: 600;
+            border-radius: 10px;
+            background-color: #f5c518;
+        }
+
+        .iframe{
+            height: 500px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            overflow-x: auto;
+        }
+
+        iframe{
+            height: 300px;
+            width: 500px;
+            border-radius: 20px;
+        }
+
+        #modal{
+            height: 360px;
+            width: 800px;
+            background-color: black;
+            border-radius: 10px;
+            position: absolute;
+            top: 390px;
+            left: 330px;
+        }
+
+        .card-container1 {
+    display: flex;
+    font-size: 2rem;
+    transition: opacity 1s;
+    justify-content: space-evenly;
+    color: #fff;
+    overflow-x: scroll;
+   }
+
+    .card-container1::-webkit-scrollbar{
+      display: none;
+    }
+
+    .user-card {
+     width: 300px;
+    padding: 10px;
+    background: linear-gradient(#d6e34d, #745f04);
+    margin-top: 40px;
+    border-radius: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease;
+    margin: 20px;
+    color: #fff;
+    height: 77vh;
+  }
+
+  .user-card img {
+    width: 195px;
+    height: 200px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    background-image: cover;
+    background-size: cover;
+
+  }
+
+  .user-card h3 {
+    font-size: 20px;
+    margin: 0;
+    margin-bottom: 10px;
+    color: white;
+  }
+
+  .user-card p {
+    font-size: 16px;
+    margin: 0;
+    margin-bottom: 10px;
+    color: white;
+  }
+
+  .user-card .id {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: white;
+    /* position: sticky; */
+  }
+
+  #pg{
+    background-color: white;
+    height: 200%;
+    width: 100%;
+   
+}
+  
+    </style>
+</head>
+
+<body>
+    <div class="movie-cards">
+
+    </div>
+    <div class="movie-cards-2">
+    </div>
+
+    <div class="movie-cards-4">
+    </div>
+
+    <div class="movie-cards-3">
+    </div>
+
+    <!-- <div id="modal" >
+    </div> -->
+    <div id="pg">
+
+        <h1 style="margin-left: 10vh; padding: 3px; position:relative ;color: black;" >Series Cast</h1>
+        <div id="card-container5" class="card-container1">
+        </div>
+          
+    <div class="Reviews-section">
+    <h1 style=" margin-left: 10vh; margin-top: 3vh; font-size: 5.5vh;color: black; ">Review</h1>
+    </div>
+    </div>
+    
+      <div  id="readAll"><a href="addreview.html" 
+     style=" text-decoration: none;">Read All Reviews</a></div> 
+    
+    <h2 style="color: black; margin-top: 14vh; margin-left: 10vh; font-size: 5vh;">Recommdation</h2>
+      <div class="recomandation-container">
+        <!-- <h2 style="color: black; margin-top: 14vh; margin-left: 10vh;">Recommdation</h2> -->
+    
+      </div>
+
+   <div class="iframe" >
+</div>
+    <script src="ankita.js" type="module"></script>
+</body>
+
+</html>
